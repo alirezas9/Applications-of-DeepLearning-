@@ -1,0 +1,31 @@
+# Central configuration for Football Semantic Segmentation project.
+
+model:
+  input_size: [256, 256]      # (H, W) – fixed throughout
+  num_classes: 9              # size of the unified label space
+  base_channels: 64           # output channels of the first encoder block
+  upsample_mode: "convtranspose"   # "bilinear"  | "convtranspose"
+  skip_connections: True      # true (with skip) | false (without skip)
+  use_bn: True               # false = Conv+ReLU (Q1-3) | true = Conv+BN+ReLU (Q1-6)
+
+training:
+  batch_size: 8               # safe for NVIDIA MX330 2 GB VRAM
+  num_epochs: 35
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  val_split: 0.10             # 10 % of each dataset goes to validation
+  seed: 42
+  device: "cuda"              # "cuda" | "cpu"
+  num_workers: 2             # 0 = safe on Windows; raise on Linux/Mac
+  loss_type: "focal"       # Set to "ce" or "focal"
+  focal_gamma: 2.0
+data:
+  dataset1_path: "data/dataset/dataset1"
+  dataset1_csv:  "Labels and Colors.csv"   # filename inside dataset1_path
+  dataset2_path: "data/dataset/dataset2"
+  image_size: [256, 256]
+
+logging:
+  save_dir:   "models/saved_models"
+  log_every:  1              # print running loss every N batches
+  save_best:  true            # keep checkpoint with best val mIOU

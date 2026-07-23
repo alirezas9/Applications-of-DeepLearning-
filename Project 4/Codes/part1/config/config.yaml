@@ -1,0 +1,12 @@
+# Model Hyperparameters
+embedding_size: 64
+hidden_size: 64
+
+# Training Hyperparameters
+batch_size: 32
+num_epochs: 10
+learning_rate: 0.001
+
+# Data preprocessing
+cutoff_freq: 5
+pad_label_id: -100

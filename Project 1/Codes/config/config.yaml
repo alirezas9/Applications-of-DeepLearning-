@@ -1,0 +1,23 @@
+model:
+  input_size: 784
+  hidden_layers: [64]     
+  output_size: 10
+  hidden_activation: "relu"   
+  output_activation: "softmax" 
+  loss: "cross_entropy"       
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.02
+  optimizer: "sgd_momentum"          
+  momentum: 0.9             
+  weight_init: "normal"     
+  init_mean: 0.0
+  init_std: 0.1
+
+data:
+  data_path: "data/dataset/mnist.pkl.gz"
+  preprocess: "standarsize"
+  # validation_split: 0.1
+  random_seed: 42

@@ -1,0 +1,21 @@
+data:
+  file_path: "data/mnist.pkl.gz"
+  batch_size: 64
+
+training:
+  epochs: 10
+  device: "cuda"  # Options: "cuda", "cpu"
+  save_dir: "saved_models"
+
+optimizer:
+  type: "sgd"      # Supported types: "sgd", "adam"
+  learning_rate: 0.001
+  
+  # Configuration parameters specific to SGD
+  sgd:
+    momentum: 0.9
+    weight_decay: 0.0
+    
+  # Configuration parameters specific to Adam
+  adam:
+    weight_decay: 0.0

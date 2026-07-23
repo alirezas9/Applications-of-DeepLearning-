@@ -1,0 +1,61 @@
+# ============================================================
+# Base ViT configuration — hyperparameters taken from the
+# assignment's table (section 1.2 / part 1): CIFAR-10, cross
+# entropy loss, 4 transformer layers, 8 heads, embedding size
+# 128, patch size 4x4, MLP width 128.
+#
+# Everything under `train:` other than `loss` (optimizer, lr,
+# schedule, epochs, ...) is left to us to choose, as stated in
+# the assignment.
+# ============================================================
+
+seed: 42
+run_name: base    # used to name checkpoints, history files, plots, and attention-map outputs
+
+data:
+  dataset: cifar10
+  data_dir: "./data/dataset"        # CIFAR-10 is auto-downloaded here
+  image_size: 64                    # base case -> no resize
+  num_classes: 10
+  val_split: 0.1                    # fraction of the 50k train images held out for validation
+  batch_size: 128
+  num_workers: 2
+  augment: true                     # random crop + horizontal flip on the train split only
+  normalize_mean: [0.4914, 0.4822, 0.4465]
+  normalize_std: [0.2470, 0.2435, 0.2616]
+
+model:
+  in_channels: 3
+  patch_size: 8          # table: 4x4 patches
+  embed_dim: 128         # table: embedding size 128
+  num_layers: 4          # table: 4 transformer layers
+  num_heads: 8           # table: 8 attention heads
+  mlp_dim: 128           # table: MLP width 128
+  dropout: 0.1
+  attn_dropout: 0.0
+
+train:
+  loss: cross_entropy    
+  epochs: 60
+  optimizer: adamw        
+  lr: 0.0005              
+  weight_decay: 0.05      
+  betas: [0.9, 0.999]
+  scheduler: cosine        # cosine | none
+  warmup_epochs: 5
+  label_smoothing: 0.0
+  grad_clip: 1.0
+  device: "cuda"           # falls back to "cpu" automatically if no GPU is found
+  log_interval: 50
+
+paths:
+  checkpoint_dir: "./models/saved_models"
+  plots_dir: "./outputs/plots"
+  attention_dir: "./outputs/attention_maps"
+  history_dir: "./outputs/history"
+
+# Section 2-b: CLS attention-map visualization settings
+attention_vis:
+  layers: [1, 2, 4]       # 1-indexed encoder layers to visualize
+  head_index: 0           # "first attention head"
+  num_samples: 2           # number of test images to visualize
